@@ -1,0 +1,31 @@
+{
+  "model": "subq-savant-1.4",
+  "mode": "one-shot (whole corpus in a single request, no chunking)",
+  "runs": [
+    {
+      "name": "45 RFCs - 12 cross-document questions",
+      "corpus": {"kind": "rfc", "documents": 45, "tokens_approx": 1490199},
+      "usage": {"prompt_tokens": 1490199, "completion_tokens": 10745, "reasoning_tokens": 8254, "total_tokens": 1500944},
+      "verification": {"checked": 28, "passed": 27, "failed": 1},
+      "source": "EmperorMK/contextmaxxing document-intelligence/response.json + verification.log"
+    },
+    {
+      "name": "SEC merger packet - state query (termination fee, outside date)",
+      "corpus": {"kind": "sec-edgar", "cik": "0001479290", "company": "Revance Therapeutics", "documents": 370, "chars_approx": 13000000},
+      "command": "sift state --fields \"termination fee, outside date\" --dir packet --as-of 2026-01-01",
+      "usage": {"prompt_tokens": 2849303, "completion_tokens": 9946},
+      "result": {
+        "termination_fee_trail": ["$28.8M (10-Q)", "$13,373,000 (A&R Agreement)", "$15,290,488.66 (Amendment No. 2, 2025-01-17)"],
+        "outside_date": "2025-02-07 (expired; merger completed 2025-02-06)"
+      },
+      "source": "session record; packet rebuildable from EDGAR with the documented UA"
+    },
+    {
+      "name": "5-document run",
+      "corpus": {"kind": "sec-edgar", "documents": 5},
+      "usage": {"prompt_tokens": 198231, "completion_tokens": null},
+      "result": {"note": "caught $6.66 vs $3.10 per share across the documents"},
+      "source": "session record; only prompt tokens were kept"
+    }
+  ]
+}
